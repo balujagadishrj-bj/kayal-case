@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kayal Mart (B) · Group Project Portal · CRT3011</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root { --navy:#17324D; --teal:#0E7C7B; --sand:#F4EFE6; --ink:#1F2937; --muted:#6B7280; --line:#E5E1D8; --red:#B42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color:var(--ink); background:#FBF9F5; }
+  header { background:var(--navy); color:#fff; padding:28px 20px 34px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; opacity:.75; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight:normal; font-size:32px; margin:8px 0 4px; }
+  header p { margin:0; opacity:.85; }
+  .wave { height:6px; background:linear-gradient(90deg,var(--teal),#3BA99C 40%,#E0B75A); }
+  main { padding:28px 20px 60px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:18px; box-shadow:0 1px 2px rgba(0,0,0,.03); }
+  .card h2 { font-size:17px; margin:0 0 14px; color:var(--navy); }
+  ol.steps { margin:0; padding-left:20px; line-height:1.7; }
+  label { display:block; font-weight:600; font-size:14px; margin:14px 0 6px; }
+  input[type=text] { width:100%; padding:12px 14px; font-size:18px; border:1.5px solid #CBD2DC; border-radius:8px; letter-spacing:.05em; text-transform:uppercase; }
+  select { width:100%; padding:12px 14px; font-size:17px; border:1.5px solid #CBD2DC; border-radius:8px; background:#fff; color:var(--ink); }
+  select:focus, input[type=text]:focus { outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(14,124,123,.15); }
+  .check { display:flex; gap:10px; align-items:flex-start; margin-top:16px; font-size:14px; }
+  .check input { margin-top:3px; }
+  button { margin-top:18px; background:var(--teal); color:#fff; border:0; border-radius:8px; padding:13px 22px; font-size:16px; font-weight:600; cursor:pointer; }
+  button:disabled { background:#A7B3BE; cursor:not-allowed; }
+  .msg { margin-top:14px; font-size:14px; min-height:20px; }
+  .err { color:var(--red); }
+  .result { display:none; border:2px dashed var(--teal); background:#F1FAF9; border-radius:12px; padding:18px; margin-top:18px; text-align:center; }
+  .result .id { font-family: Consolas, "Courier New", monospace; font-size:30px; color:var(--red); letter-spacing:.06em; margin:6px 0; }
+  .rules li { margin-bottom:6px; }
+  footer { font-size:12px; color:var(--muted); text-align:center; padding:0 20px 30px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">CRT3011 · Introduction to Business Analytics · PGDM 2026–27</div>
+  <h1>Kayal Mart (B): The Kitchen and the Budget</h1>
+  <p>Group project · Group data portal</p>
+</div></header>
+<div class="wave"></div>
+<main><div class="wrap">
+  <div class="card">
+    <h2>How this works</h2>
+    <ol class="steps">
+      <li>Your faculty will give you a <strong>batch</strong> and a <strong>group number</strong>. One member downloads the file and shares it with the group.</li>
+      <li>Every group's numbers are different. Put the <strong>group code</strong> shown after download on your first slide and in every file name.</li>
+      <li>Build both linear programming models in Excel Solver and answer the questions in the case brief.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Download your group's data file</h2>
+    <label for="bt">Batch</label>
+    <select id="bt"><option value="">Select your batch</option></select>
+    <label for="gn">Group number</label>
+    <select id="gn"><option value="">Select your group number</option></select>
+    <div class="check"><input id="ok" type="checkbox"><span>I confirm this is my group's batch and number. A file generated for another group will be marked as zero.</span></div>
+    <button id="go" disabled>Generate group data file</button>
+    <div id="msg" class="msg"></div>
+    <div id="res" class="result">
+      <div>Your group code</div>
+      <div class="id" id="did"></div>
+      <div id="fname" style="font-size:13px;color:#374151"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Rules</h2>
+    <ul class="rules">
+      <li>Work only with your own group's file. Groups with copied numbers score zero for the models.</li>
+      <li>Submit one Excel workbook (models plus Solver Answer and Sensitivity reports) and your slides on Moodle before the presentation session.</li>
+      <li>On presentation day you will be asked to answer a "what if" question about your own model on the spot.</li>
+    </ul>
+  </div>
+</div></main>
+<footer>Faculty-written teaching case. Kayal Mart, its people and all data are fictitious and simulated for classroom use. <a href="./" style="color:inherit">Individual assignment portal</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script>var KAYALG=function(){var r="KAYALB-2027-v1",t=["Edappally","Kakkanad","Vyttila","Aluva","Tripunithura","Fort Kochi"];function e(r,t){return String(r).trim().toUpperCase().replace(/^BATCH\s*/,"")+"-"+("0"+parseInt(t,10)).slice(-2)}function a(r){for(var t=2166136261,e=0;e<r.length;e++)t^=r.charCodeAt(e),t=Math.imul(t,16777619)>>>0;return t>>>0}function n(r,t,e,a){return Number((Math.round(function(r,t,e){return t+(e-t)*r()}(r,t,e)/a)*a).toFixed(4))}function o(t){var e=("00000000"+a("GID|"+r+"|"+t).toString(16).toUpperCase()).slice(-8);return"KB-"+t.replace("-","")+"-"+e.slice(0,4)}function i(r,t,e){var a,n,o=t.length,i=r.length,s=[],u=1e-9;for(a=0;a<o;a++){var c=t[a].slice();for(n=0;n<o;n++)c.push(a===n?1:0);c.push(e[a]),s.push(c)}var l=r.map(function(r){return-r});for(n=0;n<o;n++)l.push(0);l.push(0);var f=[];for(a=0;a<o;a++)f.push(i+a);for(var p=0;p<500;p++){var h=-1;for(n=0;n<i+o;n++)if(l[n]<-u){h=n;break}if(h<0)break;var d=-1,b=1/0;for(a=0;a<o;a++)if(s[a][h]>u){var m=s[a][i+o]/s[a][h];(m<b-u||Math.abs(m-b)<=u&&f[a]<f[d])&&(b=m,d=a)}if(d<0)return null;var v=s[d][h];for(n=0;n<=i+o;n++)s[d][n]/=v;for(a=0;a<o;a++)if(a!==d){var g=s[a][h];if(g)for(n=0;n<=i+o;n++)s[a][n]-=g*s[d][n]}var k=l[h];for(n=0;n<=i+o;n++)l[n]-=k*s[d][n];f[d]=h}var y=[];for(n=0;n<i+o;n++)y.push(0);for(a=0;a<o;a++)y[f[a]]=s[a][i+o];return{x:y.slice(0,i),slack:y.slice(i),obj:l[i+o],reduced:l.slice(0,i+o),basis:f}}function s(r,t,e){var a={};r.basis.forEach(function(r){a[r]=!0});for(var n=0;n<t+e;n++)if(!a[n]&&r.reduced[n]<.001)return!1;for(var o=r.x.concat(r.slack),i=0;i<r.basis.length;i++)if(o[r.basis[i]]<.001)return!1;return!0}function u(r){for(var t=0;t<4e3;t++){var e=[{fry:n(r,2,3,.1),pack:n(r,1,1.4,.1),oil:n(r,14,18,1),ban:n(r,40,50,1),c:n(r,2600,3400,50),cap:n(r,30,45,1),min:n(r,8,12,1)},{fry:n(r,2.5,3.5,.1),pack:n(r,1.2,1.6,.1),oil:n(r,12,16,1),ban:0,c:n(r,3e3,4200,50),cap:n(r,15,25,1),min:0},{fry:n(r,1.5,2.2,.1),pack:n(r,.9,1.2,.1),oil:n(r,10,14,1),ban:0,c:n(r,1600,2400,50),cap:n(r,25,40,1),min:0},{fry:n(r,1,1.6,.1),pack:n(r,1.5,2.2,.1),oil:n(r,6,9,1),ban:0,c:n(r,1800,2600,50),cap:n(r,20,30,1),min:0}],a={fry:n(r,130,170,5),pack:n(r,80,110,5),oil:n(r,900,1200,25),ban:n(r,1200,1800,50)},o=n(r,300,1500,50),u=n(r,2,12,1),c=e[0].min,l=[],f=[];if(["fry","pack","oil","ban"].forEach(function(r){l.push(e.map(function(t){return t[r]})),f.push(a[r]-e[0][r]*c)}),e.forEach(function(r,t){var e=[0,0,0,0];e[t]=1,l.push(e),f.push(0===t?r.cap-c:r.cap)}),!f.some(function(r){return r<=0})){var p=i(e.map(function(r){return r.c}),l,f);if(p&&s(p,4,l.length)){var h=p.x.slice();h[0]+=c;var d=p.slack.slice(0,4).filter(function(r){return r<1e-6}).length,b=h.filter(function(r,t){return t>0&&r<1e-6}).length,m=h.filter(function(r,t){return r>1e-6&&r<e[t].cap-1e-6}).length,v=p.slack[0]<1e-6;if(!(d<2||d>3||1!==b||m<1)&&v)return{products:e,cap:a,overtime:o,extraBananaRs:u,solution:{x:h,z:p.obj+e[0].c*c},tries:t}}}}throw new Error("kitchen generation failed")}function c(r){for(var e=0;e<4e3;e++){var a=t.map(function(t){return{store:t,visits:n(r,500,1500,10),days:n(r,1,3,.5)}}),o=n(r,26,36,1),u=n(r,6,8,1),c=[],l=[];if(c.push(a.map(function(){return 1})),l.push(12),c.push(a.map(function(r){return r.days})),l.push(o-1*a.reduce(function(r,t){return r+t.days},0)),c.push(a.map(function(r,t){return t<2?1:0})),l.push(u-2),a.forEach(function(r,t){var e=[0,0,0,0,0,0];e[t]=1,c.push(e),l.push(4)}),!l.some(function(r){return r<=0})){var f=i(a.map(function(r){return r.visits}),c,l);if(f&&s(f,6,c.length)&&f.slack[0]<1e-6&&f.slack[1]<1e-6){var p=f.x.map(function(r){return r+1}),h=f.obj+a.reduce(function(r,t){return r+1*t.visits},0);return{stores:a,budget:18,staffDays:o,centralCap:u,lo:1,hi:5,solution:{x:p,z:h},tries:e}}}}throw new Error("budget generation failed")}return{generate:function(t,n){var i,s,l=e(t,n),f=(i=a(r+"|"+l),s=i>>>0,function(){var r=s=s+1831565813>>>0;return r=Math.imul(r^r>>>15,1|r),(((r^=r+Math.imul(r^r>>>7,61|r))^r>>>14)>>>0)/4294967296});return{group:l,code:o(l),version:r,kitchen:u(f),budget:c(f)}},normGroup:e,simplex:i,PRODUCTS:["Banana Chips","Jackfruit Chips","Tapioca Chips","Murukku"],RES:["Fryer hours","Packing hours","Coconut oil (litres)","Raw Nendran banana (kg)"],STORES:t,VERSION:r}}();function kayalGroupWorkbook(r,t){var e="17324D",a={style:"thin",color:{rgb:"C9CED6"}},n={top:a,bottom:a,left:a,right:a};function o(r,t,e){var a={v:r,t:"number"==typeof r?"n":"s"};return t&&(a.s=JSON.parse(JSON.stringify(t))),e&&(a.z=e,a.s&&(a.s.numFmt=e)),a}var i={title:{font:{bold:!0,sz:16,color:{rgb:e}}},sub:{font:{sz:10,italic:!0,color:{rgb:"6B7280"}}},h:{font:{bold:!0,color:{rgb:"FFFFFF"}},fill:{fgColor:{rgb:e}},alignment:{horizontal:"center",vertical:"center",wrapText:!0},border:n},sec:{font:{bold:!0,sz:12,color:{rgb:"0E7C7B"}}},lab:{fill:{fgColor:{rgb:"F4EFE6"}},border:n,alignment:{wrapText:!0,vertical:"top"}},td:{border:n},id:{font:{bold:!0,sz:12,color:{rgb:"B42318"}}},note:{font:{sz:10,color:{rgb:"374151"}},alignment:{wrapText:!0,vertical:"top"}}};function s(r,e){var a={},n=1;return r.forEach(function(r,e){n=Math.max(n,r.length),r.forEach(function(r,n){null!=r&&(a[t.utils.encode_cell({r:e,c:n})]="object"==typeof r&&"v"in r?r:o(r))})}),a["!ref"]=t.utils.encode_range({s:{r:0,c:0},e:{r:Math.max(r.length-1,0),c:n-1}}),e&&(a["!cols"]=e.map(function(r){return{wch:r}})),a}var u=r.kitchen,c=r.budget,l=KAYALG.PRODUCTS,f=t.utils.book_new(),p=[[o("Kayal Mart (B): The Kitchen and the Budget",i.title)],[o("CRT3011 Introduction to Business Analytics · Group Project (15 marks, CO3) · Group data file",i.sub)],[],[o("Group",i.lab),o(r.group,i.id)],[o("Group code",i.lab),o(r.code,i.id)],[o("Put the group code on your first slide and in the name of every file you submit. Every group's numbers are different.",i.note)],[],[o("Sheets in this file",i.sec)],[o("Kitchen Data",i.lab),o("Part 1: weekly production data for Kayal Kitchen's four snacks.",i.note)],[o("Budget Data",i.lab),o("Part 2: the Rs 18 lakh promotion budget across the six stores.",i.note)],[o("What to submit",i.lab),o("One Excel workbook with your Solver models and Answer and Sensitivity reports for both parts, and your slides (10 minutes). Full questions are in the case brief.",i.note)],[],[o("File version "+r.version+". Generated for the group above only.",i.sub)]];t.utils.book_append_sheet(f,s(p,[20,100]),"Read Me");var h=[[o("Part 1: Kayal Kitchen weekly plan",i.title)],[o("Decision: how many batches of each snack to make per week. One batch = 100 packs of 200 g. Fractional batches are allowed (the plan is a weekly average).",i.sub)],[],[o("Resource use per batch, contribution and limits",i.sec)],["Product","Fryer hours","Packing hours","Coconut oil (litres)","Raw Nendran banana (kg)","Contribution (Rs per batch)","Weekly demand cap (batches)","Contract minimum (batches)"].map(function(r){return o(r,i.h)})];u.products.forEach(function(r,t){h.push([o(l[t],i.lab),o(r.fry,i.td,"0.0"),o(r.pack,i.td,"0.0"),o(r.oil,i.td,"0"),o(r.ban,i.td,"0"),o(r.c,i.td,"#,##0"),o(r.cap,i.td,"0"),o(r.min,i.td,"0")])}),h=h.concat([[],[o("Weekly capacity",i.sec)],[o("Resource",i.h),o("Available per week",i.h)],[o("Fryer hours",i.lab),o(u.cap.fry,i.td,"0")],[o("Packing hours",i.lab),o(u.cap.pack,i.td,"0")],[o("Coconut oil (litres)",i.lab),o(u.cap.oil,i.td,"#,##0")],[o("Raw Nendran banana (kg)",i.lab),o(u.cap.ban,i.td,"#,##0")],[],[o("Offers on the table",i.sec)],[o("Overtime for fryer staff",i.lab),o("Extra fryer hours can be bought at Rs "+u.overtime.toLocaleString("en-IN")+" per hour (wages, gas and supervision).",i.note)],[o("Extra raw banana",i.lab),o("A second supplier can deliver up to 200 kg more per week at Rs "+u.extraBananaRs+" per kg above the current price.",i.note)]]),t.utils.book_append_sheet(f,s(h,[24,12,13,14,15,16,16,16]),"Kitchen Data");var d=[[o("Part 2: Splitting the promotion budget",i.title)],[o("Decision: how much of the promotion budget (Rs lakh) to give each store for the festive quarter.",i.sub)],[],["Store","Extra visits per Rs 1 lakh","Event staff days per Rs 1 lakh","Minimum (Rs lakh)","Maximum (Rs lakh)"].map(function(r){return o(r,i.h)})];return c.stores.forEach(function(r){d.push([o(r.store,i.lab),o(r.visits,i.td,"#,##0"),o(r.days,i.td,"0.0"),o(c.lo,i.td,"0"),o(c.hi,i.td,"0")])}),d=d.concat([[],[o("Limits",i.sec)],[o("Total promotion budget (Rs lakh)",i.lab),o(c.budget,i.td,"0")],[o("Event staff days available",i.lab),o(c.staffDays,i.td,"0")],[o("Edappally + Kakkanad together, at most (Rs lakh)",i.lab),o(c.centralCap,i.td,"0")],[],[o("Extra visits are the marketing team's estimates and are assumed to grow in proportion to spend within each store's minimum and maximum.",i.note)]]),t.utils.book_append_sheet(f,s(d,[40,18,20,16,16]),"Budget Data"),f.Props={Title:"Kayal Mart (B) group data "+r.code,Author:"CRT3011 IBA"},f}"undefined"!=typeof module&&(module.exports=KAYALG),"undefined"!=typeof module&&(module.exports=kayalGroupWorkbook);</script>
+<script>
+(function () {
+  /* Edit these lists to change the batches and the number of groups. */
+  var BATCHES = ["Batch A", "Batch B", "Batch C", "Batch D"], GROUPS = 15;
+  var bt = document.getElementById("bt"), gn = document.getElementById("gn"), ok = document.getElementById("ok"), go = document.getElementById("go"), msg = document.getElementById("msg");
+  BATCHES.forEach(function (b) { var o = document.createElement("option"); o.value = b; o.textContent = b; bt.appendChild(o); });
+  for (var i = 1; i <= GROUPS; i++) { var o = document.createElement("option"); o.value = i; o.textContent = "Group " + i; gn.appendChild(o); }
+  function state() { go.disabled = !(bt.value && gn.value && ok.checked); msg.textContent = ""; msg.className = "msg"; }
+  [bt, gn].forEach(function (el) { el.addEventListener("change", state); }); ok.addEventListener("change", state);
+  go.addEventListener("click", function () {
+    if (typeof XLSX === "undefined") { msg.textContent = "The spreadsheet library did not load. Check the internet connection and refresh the page."; msg.className = "msg err"; return; }
+    go.disabled = true; msg.textContent = "Generating your group's data…";
+    setTimeout(function () {
+      try {
+        var g = KAYALG.generate(bt.value, gn.value), wb = kayalGroupWorkbook(g, XLSX);
+        var name = "KayalB_Group" + g.group.replace("-", "") + "_" + g.code + ".xlsx";
+        XLSX.writeFile(wb, name);
+        document.getElementById("did").textContent = g.code;
+        document.getElementById("fname").textContent = "Group " + g.group + " · Saved as " + name + " (check your Downloads folder).";
+        document.getElementById("res").style.display = "block"; msg.textContent = "";
+      } catch (e) { msg.textContent = "Something went wrong: " + e.message; msg.className = "msg err"; }
+      go.disabled = false;
+    }, 50);
+  });
+})();
+</script>
+</body>
+</html>

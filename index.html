@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kayal Mart · Case Data Portal · CRT3011</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root { --navy:#17324D; --teal:#0E7C7B; --sand:#F4EFE6; --ink:#1F2937; --muted:#6B7280; --line:#E5E1D8; --red:#B42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color:var(--ink); background:#FBF9F5; }
+  header { background:var(--navy); color:#fff; padding:28px 20px 34px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; opacity:.75; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight:normal; font-size:32px; margin:8px 0 4px; }
+  header p { margin:0; opacity:.85; }
+  .wave { height:6px; background:linear-gradient(90deg,var(--teal),#3BA99C 40%,#E0B75A); }
+  main { padding:28px 20px 60px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:18px; box-shadow:0 1px 2px rgba(0,0,0,.03); }
+  .card h2 { font-size:17px; margin:0 0 14px; color:var(--navy); }
+  ol.steps { margin:0; padding-left:20px; line-height:1.7; }
+  label { display:block; font-weight:600; font-size:14px; margin:14px 0 6px; }
+  input[type=text] { width:100%; padding:12px 14px; font-size:18px; border:1.5px solid #CBD2DC; border-radius:8px; letter-spacing:.05em; text-transform:uppercase; }
+  select { width:100%; padding:12px 14px; font-size:17px; border:1.5px solid #CBD2DC; border-radius:8px; background:#fff; color:var(--ink); }
+  select:focus, input[type=text]:focus { outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(14,124,123,.15); }
+  .check { display:flex; gap:10px; align-items:flex-start; margin-top:16px; font-size:14px; }
+  .check input { margin-top:3px; }
+  button { margin-top:18px; background:var(--teal); color:#fff; border:0; border-radius:8px; padding:13px 22px; font-size:16px; font-weight:600; cursor:pointer; }
+  button:disabled { background:#A7B3BE; cursor:not-allowed; }
+  .msg { margin-top:14px; font-size:14px; min-height:20px; }
+  .err { color:var(--red); }
+  .result { display:none; border:2px dashed var(--teal); background:#F1FAF9; border-radius:12px; padding:18px; margin-top:18px; text-align:center; }
+  .result .id { font-family: Consolas, "Courier New", monospace; font-size:30px; color:var(--red); letter-spacing:.06em; margin:6px 0; }
+  .rules li { margin-bottom:6px; }
+  footer { font-size:12px; color:var(--muted); text-align:center; padding:0 20px 30px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">CRT3011 · Introduction to Business Analytics · PGDM 2026–27</div>
+  <h1>Kayal Mart: Making Sense of the Numbers</h1>
+  <p>Individual case analysis · Personal data portal</p>
+</div></header>
+<div class="wave"></div>
+<main><div class="wrap">
+  <div class="card">
+    <h2>How this works</h2>
+    <ol class="steps">
+      <li>Read the printed case booklet first. Everything you need to know about Kayal Mart is in the booklet, not on this page.</li>
+      <li>Enter your roll number below (twice) and download your personal data file.</li>
+      <li>Write the <strong>Data ID</strong> shown after download on every page of your answer booklet.</li>
+      <li>Work in Excel on this lab computer. Enter numbers in the yellow cells of the <em>Answer Sheet</em>; write all reasoning in the booklet.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Download your data file</h2>
+    <label for="bt">Batch</label>
+    <select id="bt"><option value="">Select your batch</option></select>
+    <label for="r1">Roll number</label>
+    <input id="r1" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 23PGDM115">
+    <label for="r2">Re-enter roll number</label>
+    <input id="r2" type="text" autocomplete="off" spellcheck="false">
+    <div class="check"><input id="ok" type="checkbox"><span>I confirm this is my own roll number. I understand that every student's data are different, and that a file generated for another roll number will be marked as zero.</span></div>
+    <button id="go" disabled>Generate my data file</button>
+    <div id="msg" class="msg"></div>
+    <div id="res" class="result">
+      <div>Your Data ID</div>
+      <div class="id" id="did"></div>
+      <div id="fname" style="font-size:13px;color:#374151"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Rules</h2>
+    <ul class="rules">
+      <li>Individual work. Do not share your file: your numbers differ from everyone else's, so copied answers are easy to spot.</li>
+      <li>Some facts needed for the analysis are given only in the printed booklet.</li>
+      <li>Submit your workbook on Moodle and hand in your answer booklet before you leave the lab.</li>
+    </ul>
+  </div>
+</div></main>
+<footer>Faculty-written teaching case. Kayal Mart, its people and all data are fictitious and simulated for classroom use.</footer>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script>var KAYAL=function(){var t="KAYAL-2027-v1",e=["Edappally","Kakkanad","Vyttila","Aluva","Tripunithura","Fort Kochi"],r={Edappally:["Edapally","EDAPPALLY","Edappally "],Kakkanad:["kakkanad","Kakanad","Kakkanad "],Vyttila:["Vytilla","vyttila","Vyttila "],Aluva:["Alwaye","aluva","Aluva "],Tripunithura:["Thrippunithura","Tripunithra","tripunithura"],"Fort Kochi":["Fort Cochin","FortKochi","fort kochi"]},a=["Matta Rice","Coconut Oil","Tea Powder","Sugar","Milk","Bread","Eggs","Idli Batter"],n=[{id:"R1",a:"Tea Powder",c:"Sugar"},{id:"R2",a:"Bread",c:"Milk"},{id:"R3",a:"Idli Batter",c:"Coconut Oil"},{id:"R4",a:"Eggs",c:"Bread"}],o=["Intercept","Promotion Spend (Rs '000)","Festival Week (1 = Yes)","Rainfall (mm)","Competitor within 1 km (1 = Yes)"];function i(t){return String(t||"").toUpperCase().replace(/\s+/g,"")}function l(t){for(var e=2166136261,r=0;r<t.length;r++)e^=t.charCodeAt(r),e=Math.imul(e,16777619)>>>0;return e>>>0}function s(e){var r=("00000000"+l("ID|"+t+"|"+i(e)).toString(16).toUpperCase()).slice(-8);return"KM-"+r.slice(0,4)+"-"+r.slice(4)}function u(t,e,r){return e+(r-e)*t()}function c(t,e,r){return Math.floor(u(t,e,r+1))}function f(t,e){return e[Math.floor(t()*e.length)]}function d(t,e){for(var r=e.slice(),a=r.length-1;a>0;a--){var n=Math.floor(t()*(a+1)),o=r[a];r[a]=r[n],r[n]=o}return r}function h(t){var e=1-t(),r=t();return Math.sqrt(-2*Math.log(e))*Math.cos(2*Math.PI*r)}function p(t,e){var r=Math.exp(-e),a=0,n=1;do{a++,n*=t()}while(n>r);return a-1}function v(t){var e=t.length;return n.map(function(r){var n=a.indexOf(r.a),o=a.indexOf(r.c),i=0,l=0,s=0;t.forEach(function(t){t[n]&&i++,t[o]&&l++,t[n]&&t[o]&&s++});var u=s/e,c=i?s/i:0,f=i&&l?c/(l/e):0;return{id:r.id,a:r.a,c:r.c,nA:i,nC:l,nAC:s,N:e,support:u,confidence:c,lift:f}})}function m(t){var e=[76.18009172947146,-86.50532032941678,24.01409824083091,-1.231739572450155,.001208650973866179,-5395239384953e-18],r=t,a=t+5.5;a-=(t+.5)*Math.log(a);for(var n=1.000000000190015,o=0;o<6;o++)n+=e[o]/++r;return-a+Math.log(2.5066282746310007*n/t)}function b(t,e,r){var a=1e-300,n=t+e,o=t+1,i=t-1,l=1,s=1-n*r/o;Math.abs(s)<a&&(s=a);for(var u=s=1/s,c=1;c<=300;c++){var f=2*c,d=c*(e-c)*r/((i+f)*(t+f));s=1+d*s,Math.abs(s)<a&&(s=a),l=1+d/l,Math.abs(l)<a&&(l=a),u*=(s=1/s)*l,s=1+(d=-(t+c)*(n+c)*r/((t+f)*(o+f)))*s,Math.abs(s)<a&&(s=a),l=1+d/l,Math.abs(l)<a&&(l=a);var h=(s=1/s)*l;if(u*=h,Math.abs(h-1)<3e-14)break}return u}function g(t,e,r){if(t<=0)return 0;if(t>=1)return 1;var a=Math.exp(m(e+r)-m(e)-m(r)+e*Math.log(t)+r*Math.log(1-t));return t<(e+1)/(e+r+2)?a*b(e,r,t)/e:1-a*b(r,e,1-t)/r}function y(t,e){return g(e/(e+t*t),e/2,.5)}function k(t,e,r){return g(r/(r+e*t),r/2,e/2)}function M(t,e){for(var r=e.length,a=t[0].length,n=[],i=0;i<a;i++){n.push([]);for(var l=0;l<a;l++){for(var s=0,u=0;u<r;u++)s+=t[u][i]*t[u][l];n[i].push(s)}}for(var c=[],f=0;f<a;f++){for(var d=0,h=0;h<r;h++)d+=t[h][f]*e[h];c.push(d)}for(var p=function(t){for(var e=t.length,r=t.map(function(e,r){return e.concat(t.map(function(t,e){return r===e?1:0}))}),a=0;a<e;a++){for(var n=a,o=a+1;o<e;o++)Math.abs(r[o][a])>Math.abs(r[n][a])&&(n=o);var i=r[a];r[a]=r[n],r[n]=i;for(var l=r[a][a],s=0;s<2*e;s++)r[a][s]/=l;for(var u=0;u<e;u++)if(u!==a)for(var c=r[u][a],f=0;f<2*e;f++)r[u][f]-=c*r[a][f]}return r.map(function(t){return t.slice(e)})}(n),v=p.map(function(t){return t.reduce(function(t,e,r){return t+e*c[r]},0)}),m=e.reduce(function(t,e){return t+e},0)/r,b=0,g=0,M=0;M<r;M++){for(var w=0,R=0;R<a;R++)w+=t[M][R]*v[R];b+=Math.pow(e[M]-w,2),g+=Math.pow(e[M]-m,2)}var S=a-1,E=r-a,C=g-b,D=b/E,A=C/S/D,B=function(t){for(var e=0,r=20,a=0;a<100;a++){var n=(e+r)/2;y(n,t)>.05?e=n:r=n}return(e+r)/2}(E),I=v.map(function(t,e){var r=Math.sqrt(p[e][e]*D),a=t/r;return{name:o[e],coef:t,se:r,t:a,p:y(Math.abs(a),E),lo:t-B*r,hi:t+B*r}});return{n:r,r2:C/g,adjr2:1-b/E/(g/(r-1)),multR:Math.sqrt(C/g),stderr:Math.sqrt(D),dfr:S,dfe:E,ssr:C,sse:b,sst:g,msr:C/S,mse:D,F:A,sigF:k(A,S,E),coefs:I}}return{generate:function(o){var m=i(o),b=function(t){var e=t>>>0;return function(){var t=e=e+1831565813>>>0;return t=Math.imul(t^t>>>15,1|t),(((t^=t+Math.imul(t^t>>>7,61|t))^t>>>14)>>>0)/4294967296}}(l(t+"|"+m)),g=function(t){var a=d(t,[5,6.5,8,9.5,11,12.5]),n={};e.forEach(function(e){n[e]=u(t,95,150)});var o=u(t,1.12,1.32),i={};e.forEach(function(e){i[e]=u(t,.7,1.3)});for(var l=e.reduce(function(t,e){return t+i[e]},0),s=c(t,250,280),v=[],m=0;m<s;m++){for(var b=t()*l,g=e[0],y=0;y<e.length;y++)if((b-=i[e[y]])<=0){g=e[y];break}var k=c(t,1,31);"Fort Kochi"===g&&k>=10&&k<=16&&(k=f(t,[8,9,17,18,19,20]));var M=t()<.45,w=1+p(t,a[e.indexOf(g)]-1),R=w*n[g]*Math.exp(.35*h(t))*(M?o:1),S=t()<.55?"UPI":t()<.6?"Card":"Cash";v.push({day:k,store:g,cust:M?"Loyalty":"Walk-in",items:w,value:Math.round(R),pay:S,tag:"clean"})}for(var E=c(t,3,5),C=0;C<E;C++){var D=c(t,1,6);v.push({day:c(t,10,16),store:"Fort Kochi",cust:f(t,["Walk-in","Loyalty"]),items:D,value:Math.round(D*u(t,80,160)),pay:f(t,["Cash","UPI"]),tag:"test"})}v.forEach(function(e){e.k=t()}),v.sort(function(t,e){return t.day-e.day||t.k-e.k});var A=4e4+c(t,0,9e3);v.forEach(function(e,r){e.bill="KM26-"+String(A+r*c(t,1,3))});var B=0;v.forEach(function(t){var e=parseInt(t.bill.slice(5),10);e<=B&&(e=B+1),B=e,t.bill="KM26-"+e});var I=[];v.forEach(function(t,e){"clean"===t.tag&&I.push(e)}),I=d(t,I);for(var T=0,x=c(t,3,6),F=c(t,4,7),O=c(t,1,2),P=c(t,2,4),K=0;K<x;K++){var _=v[I[T++]];_.value=null,_.tag="missing"}for(var L=0;L<F;L++){var U=v[I[T++]];U.storeTyped=f(t,r[U.store]),U.tag="variant"}for(var V=0;V<O;V++){var W=v[I[T++]];0===V?W.value=-W.value:W.items=0,W.tag=0===V?"negative":"zeroitems"}for(var Y=[],N=0;N<P;N++)Y.push(I[T++]);return Y.sort(function(t,e){return e-t}),Y.forEach(function(e){var r=v[e],a={};for(var n in r)a[n]=r[n];a.tag="duplicate";var o=Math.min(v.length,e+1+c(t,0,6));v.splice(o,0,a)}),{rows:v.map(function(t){return{BillID:t.bill,Date:new Date(Date.UTC(2026,2,t.day)),Store:t.storeTyped||t.store,CustomerType:t.cust,Items:t.items,BillValue:t.value,PaymentMode:t.pay,_tag:t.tag,_store:t.store}}),planted:{missing:x,variants:F,impossible:O,duplicates:P,test:E,base:s}}}(b),y=function(t){for(var e=f(t,["R1","R3","R4"]),r={"Matta Rice":.35,"Coconut Oil":.33,"Tea Powder":.4,Sugar:.33,Milk:.8,Bread:.4,Eggs:.37,"Idli Batter":.37},o=0;o<5e3;o++){for(var i=[],l=0;l<30;l++){var s=a.map(function(e){return t()<r[e]?1:0}),u=n.filter(function(t){return t.id===e})[0],c=a.indexOf(u.a);s[a.indexOf(u.c)]=s[c]?t()<.85?1:0:t()<.15?1:0,0===s.reduce(function(t,e){return t+e},0)&&(s[a.indexOf("Milk")]=1),i.push(s)}var d=v(i),h=!0,p=d.filter(function(t){return t.id===e})[0],m=d.filter(function(t){return"R2"===t.id})[0];if((p.lift<1.6||p.confidence<.7)&&(h=!1),(m.confidence<.7||m.lift>1.02)&&(h=!1),d.forEach(function(t){(t.nA<6||t.nAC<1)&&(h=!1),t.id!==e&&"R2"!==t.id&&t.lift>p.lift-.4&&(h=!1)}),h)return{baskets:i,strong:e,tries:o}}throw new Error("basket generation failed")}(b),k=function(t){for(var e=f(t,["Rainfall (mm)","Competitor within 1 km (1 = Yes)"]),r=d(t,[0,1,2,3,4,5]).slice(0,c(t,2,3)),a=0;a<400;a++){for(var n=u(t,12,18),o=u(t,.025,.045),i=u(t,2.5,5),l="Rainfall (mm)"===e?0:-u(t,.012,.022),s="Rainfall (mm)"===e?-u(t,1.5,3):0,p=u(t,1.4,2.2),v=[],m=[],b=d(t,[...Array(26).keys()]).slice(0,4),g=[],y=0;y<26;y++)g.push(y<20?Math.max(0,u(t,-20,60)):u(t,60,220));for(var k=0;k<6;k++)for(var w=0;w<26;w++){var R=Math.round(u(t,10,60)),S=b.indexOf(w)>=0?1:0,E=Math.round(g[w]+u(t,-10,10));E<0&&(E=0);var C=r.indexOf(k)>=0?1:0;v.push([1,R,S,E,C]),m.push(Math.round(100*(n+o*R+i*S+l*E+s*C+p*h(t)))/100)}var D=M(v,m),A=!0;if(D.coefs.forEach(function(t){var r=Math.round(1e8*t.p)/1e8;t.name===e?r<.25&&(A=!1):"Intercept"!==t.name&&r>.01&&(A=!1)}),A)return D.nullVar=e,D.X=v,D.y=m,D}throw new Error("regression generation failed")}(b);return{roll:m,dataId:s(m),version:t,tx:g,baskets:y,reg:k}},normRoll:i,dataId:s,lifts:v,ols:M,STORES:e,PRODUCTS:a,RULES:n,VERSION:t}}();function kayalWorkbook(t,e){var r="17324D",a={style:"thin",color:{rgb:"C9CED6"}},n={top:a,bottom:a,left:a,right:a};function o(t,e,r){var a={v:null==t?"":t,t:"number"==typeof t?"n":t instanceof Date?"d":"s"};return e&&(a.s=JSON.parse(JSON.stringify(e))),r&&(a.z=r,a.s&&(a.s.numFmt=r)),null==t&&(a.t="s",a.v=""),a}var i={title:{font:{bold:!0,sz:16,color:{rgb:r}}},sub:{font:{sz:10,color:{rgb:"6B7280"},italic:!0}},h:{font:{bold:!0,color:{rgb:"FFFFFF"}},fill:{fgColor:{rgb:r}},alignment:{horizontal:"center",vertical:"center",wrapText:!0},border:n},sec:{font:{bold:!0,sz:12,color:{rgb:"0E7C7B"}}},lab:{font:{color:{rgb:"1F2937"}},alignment:{wrapText:!0,vertical:"top"},border:n,fill:{fgColor:{rgb:"F4EFE6"}}},td:{border:n},ans:{fill:{fgColor:{rgb:"FFF4C2"}},border:n},id:{font:{bold:!0,sz:12,color:{rgb:"B42318"}}},note:{font:{sz:10,color:{rgb:"374151"}},alignment:{wrapText:!0,vertical:"top"}}};function l(t,r,a){var n=e.utils.aoa_to_sheet([[""]]);n["!ref"]="A1",t.forEach(function(t,r){t.forEach(function(t,a){if(void 0!==t){var i=e.utils.encode_cell({r:r,c:a});n[i]=!t||"object"!=typeof t||t instanceof Date||!("v"in t)?o(t):t}})});var i=t.reduce(function(t,e){return Math.max(t,e.length)},1);return n["!ref"]=e.utils.encode_range({s:{r:0,c:0},e:{r:t.length-1,c:i-1}}),r&&(n["!cols"]=r.map(function(t){return{wch:t}})),a&&(n["!merges"]=a),n}var s=e.utils.book_new(),u=[[o("Kayal Mart: Making Sense of the Numbers",i.title)],[o("CRT3011 Introduction to Business Analytics · Individual case analysis · Personalised data file",i.sub)],[],[o("Roll number",i.lab),o(t.roll,i.id)],[o("Data ID",i.lab),o(t.dataId,i.id)],[o("Batch",i.lab),o(t.batch||"",i.id)],[o("Write your Data ID on every page of your answer booklet. Your data are unique to you: answers that match another student's file will not match yours.",i.note)],[],[o("Sheets in this file",i.sec)],[o("Transactions",i.lab),o("Bill-level POS export from all six stores, 1 to 31 March 2026, exactly as received from IT (uncleaned).",i.note)],[o("Baskets",i.lab),o("A random sample of 30 loyalty-member baskets. 1 = the product was in the basket, 0 = it was not.",i.note)],[o("Exhibit D",i.lab),o("Regression output prepared by the finance team (Excel Analysis ToolPak). Interpret it; do not rebuild it.",i.note)],[o("Answer Sheet",i.lab),o("Enter your numerical answers in the yellow cells. Written answers go in the printed answer booklet.",i.note)],[],[o("Data dictionary: Transactions",i.sec)],[o("BillID",i.lab),o("Bill number generated by the POS",i.note)],[o("Date",i.lab),o("Date of the bill",i.note)],[o("Store",i.lab),o("Store name as recorded at the billing counter",i.note)],[o("CustomerType",i.lab),o("Loyalty (Kayal Plus member) or Walk-in",i.note)],[o("Items",i.lab),o("Number of items on the bill",i.note)],[o("BillValue",i.lab),o("Bill value in rupees",i.note)],[o("PaymentMode",i.lab),o("UPI, Card or Cash",i.note)],[],[o("File version "+t.version+". Generated for the roll number above only.",i.sub)]];e.utils.book_append_sheet(s,l(u,[22,100]),"Read Me");var c=[["BillID","Date","Store","CustomerType","Items","BillValue","PaymentMode"].map(function(t){return o(t,i.h)})];t.tx.rows.forEach(function(t){c.push([o(t.BillID,i.td),o(Math.round((t.Date.getTime()-Date.UTC(1899,11,30))/864e5),i.td,"dd-mmm-yyyy"),o(t.Store,i.td),o(t.CustomerType,i.td),o(t.Items,i.td),null===t.BillValue?o(null,i.td):o(t.BillValue,i.td,"#,##0"),o(t.PaymentMode,i.td)])});var f=l(c,[14,13,16,14,8,11,13]);f["!autofilter"]={ref:"A1:G1"},e.utils.book_append_sheet(s,f,"Transactions");var d=KAYAL.PRODUCTS,h=[[o("BasketID",i.h)].concat(d.map(function(t){return o(t,i.h)}))];t.baskets.baskets.forEach(function(t,e){h.push([o("B"+String(e+1).padStart(2,"0"),i.td)].concat(t.map(function(t){return o(t,Object.assign({alignment:{horizontal:"center"}},i.td))})))}),e.utils.book_append_sheet(s,l(h,[10,12,12,12,10,9,9,9,12]),"Baskets");var p=t.reg,v="0.0000";function m(t){return t<1e-4?"0.00E+00":"0.0000"}var b=[[o("Exhibit D: Drivers of weekly store sales",i.title)],[o("Dependent variable: Weekly Sales (Rs lakh). Data: 6 stores × 26 weeks, January to June 2026 (156 store-weeks).",i.sub)],[],[o("SUMMARY OUTPUT",i.sec)],[o("Regression Statistics",i.h),o("",i.h)],[o("Multiple R",i.lab),o(p.multR,i.td,v)],[o("R Square",i.lab),o(p.r2,i.td,v)],[o("Adjusted R Square",i.lab),o(p.adjr2,i.td,v)],[o("Standard Error",i.lab),o(p.stderr,i.td,v)],[o("Observations",i.lab),o(p.n,i.td)],[],[o("ANOVA",i.sec)],["","df","SS","MS","F","Significance F"].map(function(t){return o(t,i.h)}),[o("Regression",i.lab),o(p.dfr,i.td),o(p.ssr,i.td,"0.00"),o(p.msr,i.td,"0.00"),o(p.F,i.td,"0.00"),o(p.sigF,i.td,m(p.sigF))],[o("Residual",i.lab),o(p.dfe,i.td),o(p.sse,i.td,"0.00"),o(p.mse,i.td,"0.00"),o("",i.td),o("",i.td)],[o("Total",i.lab),o(p.n-1,i.td),o(p.sst,i.td,"0.00"),o("",i.td),o("",i.td),o("",i.td)],[],["","Coefficients","Standard Error","t Stat","P-value","Lower 95%","Upper 95%"].map(function(t){return o(t,i.h)})];p.coefs.forEach(function(t){b.push([o(t.name,i.lab),o(t.coef,i.td,v),o(t.se,i.td,v),o(t.t,i.td,"0.000"),o(t.p,i.td,m(t.p)),o(t.lo,i.td,v),o(t.hi,i.td,v)])}),b.push([]),b.push([o("Units: Promotion Spend is in Rs thousand per store-week; Rainfall is weekly rainfall in mm at the store; Festival Week and Competitor are 1/0 indicators.",i.note)]),e.utils.book_append_sheet(s,l(b,[34,14,15,12,12,13,13]),"Exhibit D");var g=function(t){return o(t,i.lab)},y=function(){return o("",i.ans)},k=[[o("Answer Sheet",i.title)],[o("Roll number: "+t.roll+"    Batch: "+(t.batch||"")+"    Data ID: "+t.dataId,i.id)],[g("Your name"),y()],[],[o("B1. Data cleaning log (counts of rows)",i.sec)],[g("Rows in the raw Transactions sheet"),y()],[g("Store-name entries you corrected (rows kept)"),y()],[g("Exact duplicate rows removed"),y()],[g("Rows with a missing BillValue removed"),y()],[g("Rows with impossible values removed"),y()],[g("Rows removed for any other reason given in the case"),y()],[g("Rows remaining after cleaning"),y()],[],[o("B2. Descriptive statistics of BillValue (Rs), cleaned data",i.sec)],[g("Overall mean"),y()],[g("Overall median"),y()],[g("Overall standard deviation (sample)"),y()],[o("Store",i.h),o("Bills (n)",i.h),o("Mean",i.h),o("Median",i.h)]];return KAYAL.STORES.forEach(function(t){k.push([g(t),y(),y(),y()])}),k=k.concat([[g("Loyalty customers: mean"),y()],[g("Walk-in customers: mean"),y()],[],[o("B3. Comparison",i.sec)],[g("Store with the highest MEAN bill"),y()],[g("Store with the highest MEDIAN bill"),y()],[o("B4. Insert one chart on a new sheet named 'Chart'. Write its title here (the title must state the insight).",i.note)],[g("Chart title"),y()],[],[o("C1. Association rules (use the Baskets sheet)",i.sec)],[o("Rule",i.h),o("Support",i.h),o("Confidence",i.h),o("Lift",i.h)]]),KAYAL.RULES.forEach(function(t){k.push([g(t.id+": {"+t.a+"} → {"+t.c+"}"),y(),y(),y()])}),k=k.concat([[g("C2. Rule you would use for the 'Did you forget?' prompt (R1 to R4)"),y()],[],[o("D. Exhibit D",i.sec)],[g("D1. Percentage of variation in weekly sales explained by the model"),y()],[g("D2. Variable(s) NOT significant at the 5% level"),y()],[g("D3. Change in weekly sales (Rs) for Rs 1,000 more promotion spend, other factors held constant"),y()],[],[o("Written answers (Parts A, B3 reasoning, C2 to C3 reasoning, D interpretation and the Part E memo) go in the printed answer booklet.",i.note)]]),e.utils.book_append_sheet(s,l(k,[62,18,14,14]),"Answer Sheet"),s.Props={Title:"Kayal Mart case data "+t.dataId,Author:"CRT3011 IBA"},s}"undefined"!=typeof module&&(module.exports=KAYAL),"undefined"!=typeof module&&(module.exports=kayalWorkbook);</script>
+<script>
+(function () {
+  /* Edit this list to change the batches shown on the portal. Data depend on the roll number only. */
+  var BATCHES = ["Batch A", "Batch B", "Batch C", "Batch D"];
+  var bt = document.getElementById("bt");
+  BATCHES.forEach(function (b) { var o = document.createElement("option"); o.value = b; o.textContent = b; bt.appendChild(o); });
+  var r1 = document.getElementById("r1"), r2 = document.getElementById("r2"), ok = document.getElementById("ok"), go = document.getElementById("go"), msg = document.getElementById("msg");
+  function state() { go.disabled = !(bt.value && r1.value.trim() && r2.value.trim() && ok.checked); msg.textContent = ""; msg.className = "msg"; }
+  [r1, r2].forEach(function (el) { el.addEventListener("input", state); }); ok.addEventListener("change", state); bt.addEventListener("change", state);
+  go.addEventListener("click", function () {
+    var a = KAYAL.normRoll(r1.value), b = KAYAL.normRoll(r2.value);
+    if (a !== b) { msg.textContent = "The two roll numbers do not match. Please check and try again."; msg.className = "msg err"; return; }
+    if (a.length < 4) { msg.textContent = "That does not look like a roll number."; msg.className = "msg err"; return; }
+    if (typeof XLSX === "undefined") { msg.textContent = "The spreadsheet library did not load. Check the internet connection and refresh the page."; msg.className = "msg err"; return; }
+    go.disabled = true; msg.textContent = "Generating your data…";
+    setTimeout(function () {
+      try {
+        var g = KAYAL.generate(a); g.batch = bt.value; var wb = kayalWorkbook(g, XLSX);
+        var name = "KayalMart_" + bt.value.replace(/\s+/g, "") + "_" + g.roll + "_" + g.dataId + ".xlsx";
+        XLSX.writeFile(wb, name);
+        document.getElementById("did").textContent = g.dataId;
+        document.getElementById("fname").textContent = bt.value + " · Saved as " + name + " (check your Downloads folder).";
+        document.getElementById("res").style.display = "block";
+        msg.textContent = "";
+      } catch (e) { msg.textContent = "Something went wrong: " + e.message; msg.className = "msg err"; }
+      go.disabled = false;
+    }, 50);
+  });
+})();
+</script>
+</body>
+</html>
